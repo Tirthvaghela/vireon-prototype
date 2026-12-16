@@ -89,7 +89,10 @@ svg.lucide,.ic{width:18px;height:18px;stroke-width:1.5;flex-shrink:0}
 .ld-fill{position:absolute;inset:0;background:var(--lime);transform-origin:bottom;transform:scaleY(var(--p,0));mix-blend-mode:difference}
 .ld-meta{position:absolute;bottom:var(--pad);left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;color:var(--muteD)}
 
-.nav{position:fixed;top:14px;left:var(--pad);right:var(--pad);z-index:100;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none;transition:transform .5s var(--out)}
+.nav{position:fixed;top:14px;left:var(--pad);right:var(--pad);z-index:100;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;pointer-events:none;transition:transform .5s var(--out)}
+.nav>.brand{justify-self:start}
+.nav-links{justify-self:center;transition:opacity .4s var(--out),transform .5s var(--out),filter .4s}
+.nav.searching .nav-links{opacity:0;transform:translateY(-8px) scale(.97);filter:blur(4px);pointer-events:none}
 .nav.hide{transform:translateY(-120%)}
 .nav>*{pointer-events:auto}
 .pill{background:rgba(239,236,228,.8);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(16,17,14,.08);border-radius:99px}
@@ -102,9 +105,28 @@ svg.lucide,.ic{width:18px;height:18px;stroke-width:1.5;flex-shrink:0}
 .nav-links a{padding:9px 14px;border-radius:99px;font-size:14px;font-weight:500;transition:background .3s,color .3s}
 .nav-links a:hover{background:var(--paper2)}
 .nav-links a.active{background:var(--ink);color:var(--paper)}
-.nav-right{display:flex;gap:8px;align-items:center}
-.nav-search{display:flex;align-items:center;gap:10px;padding:0 8px 0 16px;height:48px;font-size:14px;color:var(--mute)}
-.nav-search kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line);border-radius:5px;padding:3px 6px;color:var(--ink)}
+.nav-right{display:flex;gap:8px;align-items:center;justify-self:end}
+/* expanding nav search */
+.nsearch{position:relative;width:48px;height:48px;flex-shrink:0}
+.ns-field{position:absolute;right:0;top:0;height:48px;width:48px;display:flex;align-items:center;overflow:hidden;border-radius:99px;transition:width .7s var(--ease),background .4s,box-shadow .5s}
+.nsearch.open .ns-field{width:min(520px,calc(100vw - 2*var(--pad) - 240px));background:var(--paper);box-shadow:0 12px 40px rgba(16,17,14,.14)}
+.ns-btn{width:46px;height:46px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;transition:background .3s,transform .6s var(--out)}
+.ns-btn:hover{background:var(--paper2)}
+.nsearch.open .ns-btn{transform:rotate(90deg)}
+.nsearch.open .ns-btn:hover{background:transparent}
+.ns-field input{flex:1;min-width:0;font-size:15px;opacity:0;transform:translateX(12px);transition:opacity .3s,transform .5s var(--out)}
+.nsearch.open .ns-field input{opacity:1;transform:none;transition-delay:.3s}
+.ns-field input:focus-visible,.ns-btn:focus-visible{outline:none}
+.nsearch.open .ns-field:focus-within{box-shadow:0 0 0 2px var(--ink),0 12px 40px rgba(16,17,14,.14)}
+.ns-drop{scrollbar-width:thin}
+.ns-field kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line);border-radius:5px;padding:3px 6px;color:var(--mute);opacity:0;transition:opacity .3s;white-space:nowrap}
+.ns-close{width:36px;height:36px;margin:0 6px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;opacity:0;transform:scale(.6);transition:opacity .3s,transform .5s var(--out),background .3s}
+.ns-close:hover{background:var(--paper2)}
+.nsearch.open .ns-field kbd,.nsearch.open .ns-close{opacity:1;transform:none;transition-delay:.35s}
+.ns-drop{position:absolute;right:0;top:58px;width:min(520px,calc(100vw - 2*var(--pad) - 240px));background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(16,17,14,.18);max-height:min(60vh,520px);overflow:auto;padding:8px;opacity:0;transform:translateY(-10px) scale(.98);transform-origin:top right;pointer-events:none;transition:opacity .3s,transform .5s var(--out)}
+.nsearch.open .ns-drop{opacity:1;transform:none;pointer-events:auto;transition-delay:.25s}
+.ns-drop a{animation:fadeup .45s var(--out) backwards;animation-delay:calc(var(--i,0)*28ms)}
+.ns-foot{display:flex;gap:14px;padding:10px 12px 4px;border-top:1px solid var(--line);margin-top:6px;color:var(--mute)}
 .nav .btn{padding:14px 20px}
 .burger{display:none;width:48px;height:48px;align-items:center;justify-content:center;flex-direction:column;gap:6px}
 .burger span{width:18px;height:1.5px;background:var(--ink);transition:transform .4s var(--out)}
@@ -676,8 +698,9 @@ html.no-gsap .hs-bar,html.no-gsap .hs-meta{display:none}
    RESPONSIVE
    ========================================================= */
 @media (max-width:1240px){
-  .nav-links,.nav-search span,.nav-search kbd{display:none} .burger{display:flex}
-  .nav-search{width:48px;padding:0;justify-content:center}
+  .nav-links{display:none} .burger{display:flex}
+  .nav{grid-template-columns:auto 1fr}
+  .nsearch.open .ns-field,.ns-drop{width:min(520px,calc(100vw - 2*var(--pad) - 190px))}
   .foot-grid{grid-template-columns:1fr 1fr 1fr}
 }
 @media (max-width:1100px){
@@ -691,6 +714,8 @@ html.no-gsap .hs-bar,html.no-gsap .hs-meta{display:none}
 }
 @media (max-width:900px){
   .nav .nav-cta{display:none}
+  .nsearch.open .ns-field,.ns-drop{width:calc(100vw - 2*var(--pad) - 56px)}
+  .ns-field kbd{display:none}
   .hero-stats{grid-template-columns:1fr 1fr} .hero-stats div:nth-child(3){border-left:0;padding-left:0}
   .intro-grid{grid-template-columns:1fr 1fr} .intro-grid .txt{grid-column:1/-1}
   .values,.mvp,.units,.people,.model{grid-template-columns:1fr}
@@ -756,7 +781,15 @@ html.no-gsap .hs-bar,html.no-gsap .hs-meta{display:none}
     <a href="#/contact" data-nav="contact">Contact</a>
   </nav>
   <div class="nav-right">
-    <button class="nav-search pill" data-search aria-label="Search products"><i data-lucide="search"></i><span>Search 30+ products</span><kbd>Ctrl K</kbd></button>
+    <div class="nsearch" id="nsearch">
+      <div class="ns-field pill">
+        <button class="ns-btn" id="nsBtn" data-search aria-label="Search products" aria-expanded="false"><i data-lucide="search"></i></button>
+        <input id="nsQ" placeholder="Search products, formula, CAS no…" autocomplete="off" aria-label="Search" tabindex="-1">
+        <kbd>Esc</kbd>
+        <button class="ns-close" id="nsClose" aria-label="Close search" tabindex="-1"><i data-lucide="x"></i></button>
+      </div>
+      <div class="ns-drop pal-res" id="nsDrop" data-lenis-prevent></div>
+    </div>
     <button class="btn btn-ink nav-cta magnetic" data-quote>Get a quote <i data-lucide="arrow-right"></i></button>
     <button class="burger pill" id="burger" aria-label="Open menu"><span></span><span></span></button>
   </div>
@@ -1249,16 +1282,6 @@ html.no-gsap .hs-bar,html.no-gsap .hs-meta{display:none}
   </div>
 </div>
 
-<!-- ============ GLOBAL: search palette ============ -->
-<div class="pal" id="pal" aria-hidden="true">
-  <div class="scrim" data-close></div>
-  <div class="box" role="dialog" aria-modal="true" aria-label="Search">
-    <div class="pal-in"><i data-lucide="search"></i><input id="palQ" placeholder="Search products, CAS numbers, industries, pages…" autocomplete="off"><kbd>Esc</kbd></div>
-    <div class="pal-res" id="palRes"></div>
-    <div class="pal-foot mono"><span>↑↓ navigate</span><span>↵ open</span><span>esc close</span></div>
-  </div>
-</div>
-
 <a href="#" class="wa" aria-label="Chat on WhatsApp" data-demo="Opens WhatsApp with a pre-filled enquiry in the final build">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.18-1.15l-.3-.18-2.9.76.78-2.83-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8s-.39-.12-.55.13-.64.8-.78.96-.29.19-.53.06a6.7 6.7 0 01-3.33-2.9c-.25-.43.25-.4.72-1.34a.45.45 0 00-.02-.43c-.06-.12-.55-1.33-.76-1.82s-.4-.41-.55-.42h-.47a.9.9 0 00-.65.3 2.74 2.74 0 00-.85 2.03 4.76 4.76 0 001 2.53 10.9 10.9 0 004.18 3.7c1.55.67 2.16.73 2.94.61a2.5 2.5 0 001.65-1.16 2 2 0 00.14-1.16c-.06-.1-.22-.16-.47-.29z"/></svg>
   <span class="wa-tip">Chat with sales</span>
@@ -1702,7 +1725,7 @@ addEventListener('resize', () => { onScroll(); sizeCanvas(); });
 function onScroll() {
   const pg = $('.page.active'); if (!pg) return;
   const y = scrollY, vh = innerHeight;
-  $('#nav').classList.toggle('hide', y > lastY && y > 400 && !document.body.classList.contains('menu-open')); lastY = y;
+  $('#nav').classList.toggle('hide', y > lastY && y > 400 && !document.body.classList.contains('menu-open') && !NS.classList.contains('open')); lastY = y;
   const docH = document.documentElement.scrollHeight - vh; $('#totop').classList.toggle('on', y > vh);
   $('#topProg').style.strokeDashoffset = String(1 - clamp(y/docH,0,1));
   $$('[data-scrub]', pg).forEach(el => { const r = el.getBoundingClientRect(); const p = clamp((vh*.82-r.top)/(r.height+vh*.25),0,1); const ws = el._w || (el._w = $$('.sw', el)); const n = Math.floor(p*ws.length*1.08); ws.forEach((w,i) => w.classList.toggle('lit', i<n)); });
@@ -1781,36 +1804,47 @@ function closeQuote() { if (!Q.classList.contains('on')) return; Q.classList.rem
 document.addEventListener('click', e => { const b = e.target.closest('[data-quote]'); if (b) { e.preventDefault(); openQuote(b.dataset.quote); } });
 Q.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeQuote(); });
 
-// search palette
-const PAL = $('#pal'); let palSel = 0;
+// expanding nav search (Ctrl/Cmd + K)
+const NS = $('#nsearch'), NSQ = $('#nsQ'), NSD = $('#nsDrop'); let palSel = 0;
 function palItems(q) {
   q = q.trim().toLowerCase();
   const pr = P.filter(p => !q || [plain(p.name), plain(p.f), p.cas, FAM[p.fam].n].join(' ').toLowerCase().includes(q)).slice(0, q ? 8 : 5)
     .map(p => ({g:'Products', t:plain(p.name), s:`${p.cas} · ${FAM[p.fam].s}`, h:`#/product/${p.id}`, c:FAM[p.fam].c}));
   const ind = IND.filter(d => !q || d.n.toLowerCase().includes(q)).slice(0, q ? 4 : 3).map(d => ({g:'Industries', t:d.n, s:'Industry', h:'#/products', ind:d.k}));
-  const pages = Object.entries(LABEL).filter(([k,v]) => !q || v.toLowerCase().includes(q)).map(([k,v]) => ({g:'Pages', t:v, s:'Page', h: k==='home' ? '#/' : '#/'+k}));
+  const pages = Object.entries(LABEL).filter(([k,v]) => !q || v.toLowerCase().includes(q)).slice(0, q ? 8 : 4).map(([k,v]) => ({g:'Pages', t:v, s:'Page', h: k==='home' ? '#/' : '#/'+k}));
   return [...pr, ...ind, ...pages];
 }
 function renderPal() {
-  const items = palItems($('#palQ').value); palSel = clamp(palSel, 0, Math.max(0, items.length-1));
+  const items = palItems(NSQ.value); palSel = clamp(palSel, 0, Math.max(0, items.length-1));
   let g = '', html = '';
-  items.forEach((it, i) => { if (it.g !== g) { g = it.g; html += `<div class="grp">${g}</div>`; } html += `<a href="${it.h}" class="${i===palSel?'on':''}" data-i="${i}" ${it.ind?`data-ind="${it.ind}"`:''}><span class="l"><i class="dot" style="--c:${it.c||'var(--ink)'}"></i>${esc(it.t)}</span><small>${esc(it.s)}</small></a>`; });
-  $('#palRes').innerHTML = html || '<div class="grp">No results</div>';
-  $('#palRes a.on')?.scrollIntoView({block:'nearest'});
+  items.forEach((it, i) => { if (it.g !== g) { g = it.g; html += `<div class="grp">${g}</div>`; } html += `<a href="${it.h}" class="${i===palSel?'on':''}" style="--i:${i}" ${it.ind?`data-ind="${it.ind}"`:''}><span class="l"><i class="dot" style="--c:${it.c||'var(--ink)'}"></i>${esc(it.t)}</span><small>${esc(it.s)}</small></a>`; });
+  NSD.innerHTML = (html || `<div class="grp">No results for “${esc(NSQ.value)}”</div>`) + `<div class="ns-foot mono"><span>↑↓ navigate</span><span>↵ open</span><span>esc close</span></div>`;
 }
-function openPal() { PAL.classList.add('on'); PAL.setAttribute('aria-hidden','false'); lockScroll(true); $('#palQ').value = ''; palSel = 0; renderPal(); setTimeout(() => $('#palQ').focus(), 50); }
-function closePal() { if (!PAL.classList.contains('on')) return; PAL.classList.remove('on'); PAL.setAttribute('aria-hidden','true'); lockScroll(false); }
-$$('[data-search]').forEach(b => b.addEventListener('click', openPal));
-$('#palQ').addEventListener('input', () => { palSel = 0; renderPal(); });
-PAL.addEventListener('click', e => { if (e.target.closest('[data-close]')) closePal(); if (e.target.closest('#palRes a')) closePal(); });
+function moveSel() { $$('a', NSD).forEach((a,i) => a.classList.toggle('on', i===palSel)); $('a.on', NSD)?.scrollIntoView({block:'nearest'}); }
+function openPal() {
+  if (NS.classList.contains('open')) { NSQ.focus(); return; }
+  closeMenu(); NS.classList.add('open'); $('#nav').classList.add('searching'); $('#nav').classList.remove('hide');
+  $('#nsBtn').setAttribute('aria-expanded','true'); NSQ.tabIndex = 0; $('#nsClose').tabIndex = 0;
+  NSQ.value = ''; palSel = 0; renderPal(); setTimeout(() => NSQ.focus(), 320);
+}
+function closePal() {
+  if (!NS.classList.contains('open')) return;
+  NS.classList.remove('open'); $('#nav').classList.remove('searching');
+  $('#nsBtn').setAttribute('aria-expanded','false'); NSQ.tabIndex = -1; $('#nsClose').tabIndex = -1; NSQ.blur();
+}
+$('#nsBtn').addEventListener('click', openPal);
+$('#nsClose').addEventListener('click', closePal);
+NSQ.addEventListener('input', () => { palSel = 0; renderPal(); });
+NSD.addEventListener('click', e => { if (e.target.closest('a')) closePal(); });
+document.addEventListener('pointerdown', e => { if (NS.classList.contains('open') && !NS.contains(e.target)) closePal(); });
 document.addEventListener('keydown', e => {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); PAL.classList.contains('on') ? closePal() : openPal(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); NS.classList.contains('open') ? closePal() : openPal(); return; }
   if (e.key === 'Escape') { closePal(); closeQuote(); closeMenu(); }
-  if (PAL.classList.contains('on')) {
-    const n = $$('#palRes a').length;
-    if (e.key === 'ArrowDown') { e.preventDefault(); palSel = (palSel+1) % n; renderPal(); }
-    if (e.key === 'ArrowUp') { e.preventDefault(); palSel = (palSel-1+n) % n; renderPal(); }
-    if (e.key === 'Enter') { const a = $('#palRes a.on'); if (a) { a.click(); location.hash = a.getAttribute('href'); } }
+  if (NS.classList.contains('open')) {
+    const n = $$('a', NSD).length; if (!n) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); palSel = (palSel+1) % n; moveSel(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); palSel = (palSel-1+n) % n; moveSel(); }
+    if (e.key === 'Enter') { e.preventDefault(); const a = $('a.on', NSD); if (a) { a.click(); location.hash = a.getAttribute('href'); } }
   }
 });
 
