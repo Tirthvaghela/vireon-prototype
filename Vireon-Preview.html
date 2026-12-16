@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vireon Chemicals — Industrial &amp; Speciality Chemicals Manufacturer</title>
+<title>Vireon — Website Design Preview</title>
 <meta name="description" content="Vireon manufactures sulphites, silicates, phosphates, chloro-acetyls, speciality salts and treatment chemicals across three plants in Gujarat, India. Design prototype.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -743,6 +743,42 @@ html.no-gsap .hs-bar,html.no-gsap .hs-meta{display:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
+
+/* ===== preview mode: locked pages & sections ===== */
+.lockpg{position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:center;padding-block:150px 110px}
+.lock-ghost{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:120px;gap:18px;padding:110px var(--pad);filter:blur(28px);opacity:.5;pointer-events:none}
+.lock-ghost span{border-radius:16px;background:rgba(239,236,228,.16);animation:gdrift 9s ease-in-out infinite alternate}
+.lock-ghost span.l{background:rgba(212,244,74,.32)}
+@keyframes gdrift{to{transform:translate3d(18px,-12px,0) scale(1.05)}}
+.lock-inner{position:relative;z-index:1;width:100%}
+.lock-title{font-size:clamp(3.4rem,10vw,9.5rem);line-height:.9;letter-spacing:-.03em;margin:20px 0 46px}
+.lock-title em{color:var(--lime)}
+.lock-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;max-width:660px;padding:26px;border-radius:18px}
+.lock-ic{width:52px;height:52px;border-radius:14px;background:var(--lime);color:var(--ink);display:grid;place-items:center}
+.lock-ic svg{width:22px;height:22px}
+.lock-card b{font-size:19px;font-weight:500;display:block;margin-bottom:6px}
+.lock-card p{color:#BDBBB1;font-size:15px}
+.lock-card ul{list-style:none;margin-top:16px;display:grid;gap:9px}
+.lock-card li{display:flex;gap:10px;align-items:center;font-size:15px}
+.lock-card li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);flex:none}
+.lock-actions{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:32px}
+.lock-note{display:inline-flex;gap:8px;align-items:center;color:var(--muteD)}
+.lock-note svg{width:15px;height:15px}
+.home-lock{position:relative;overflow:hidden;border-bottom:1px solid var(--lineD)}
+.hl-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,6vw,110px);align-items:start}
+.hl-list{border-top:1px solid var(--lineD)}
+.hl-row{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--lineD)}
+.hl-row .n{color:var(--muteD)}
+.hl-row b{font-weight:500;font-size:clamp(18px,1.6vw,22px)}
+.hl-row small{display:block;color:var(--muteD);font-size:14px;margin-top:3px}
+.hl-row .lk{width:38px;height:38px;border-radius:50%;border:1px solid var(--lineD);display:grid;place-items:center;color:var(--lime)}
+.hl-row .lk svg{width:15px;height:15px}
+.hl-pages{position:relative;z-index:1;margin-top:clamp(60px,8vw,110px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hl-pages>.mono{color:var(--muteD);margin-right:8px}
+.hl-pages a{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--lineD);border-radius:99px;padding:10px 16px;font-size:14px;transition:background .3s,color .3s}
+.hl-pages a:hover{background:var(--paper);color:var(--ink)}
+.hl-pages a svg{width:14px;height:14px}
+@media(max-width:900px){.hl-grid{grid-template-columns:minmax(0,1fr)}.lock-card{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="locked">
@@ -865,386 +901,195 @@ html.no-gsap .hs-bar,html.no-gsap .hs-meta{display:none}
     <div class="fam-grid" id="famGrid"></div>
   </section>
 
-  <!-- industries horizontal -->
-  <section class="hs dark" id="hs">
-    <div class="hs-inner">
-      <div class="hs-track" id="hsTrack">
-        <div class="hs-intro">
-          <div class="label mono">(03) — Industries we serve</div>
-          <h2 class="h2 serif">Nine industries.<br>One <em>standard.</em></h2>
-          <p class="lead">From municipal water plants to API makers — the same discipline, tuned to each sector's specification.</p>
-          <a class="link" href="#/industries" style="color:var(--lime);width:fit-content">All industries <i data-lucide="arrow-up-right"></i></a>
-        </div>
+  <!-- preview: remainder of home is locked -->
+  <section class="sec dark home-lock">
+    <div class="lock-ghost" aria-hidden="true"><span class="l" style="grid-column:span 4;grid-row:span 2;animation-delay:-0.0s"></span><span class="" style="grid-column:span 8;grid-row:span 3;animation-delay:-1.3s"></span><span class="" style="grid-column:span 4;grid-row:span 1;animation-delay:-2.6s"></span><span class="" style="grid-column:span 3;grid-row:span 2;animation-delay:-3.9s"></span><span class="" style="grid-column:span 3;grid-row:span 2;animation-delay:-5.2s"></span><span class="" style="grid-column:span 3;grid-row:span 2;animation-delay:-6.5s"></span><span class="l" style="grid-column:span 3;grid-row:span 2;animation-delay:-7.8s"></span></div>
+    <div class="wrap hl-grid">
+      <div>
+        <div class="label mono" data-reveal>(03 – 09) — Continues in the full design</div>
+        <h2 class="h2 serif" data-split data-reveal="split">There's a lot<br><em>more to see.</em></h2>
+        <p class="lead" data-reveal style="margin-top:26px">This preview shows the opening of the home page. The rest of the website, seven more home sections and every inner page, is designed and will be revealed after design approval.</p>
       </div>
-      <div class="hs-meta mono"><span>Drag your scroll →</span><span id="hsCount">01 / 09</span></div>
-      <div class="hs-bar"><i id="hsBar"></i></div>
+      <div class="hl-list"><div class="hl-row" data-reveal style="--d:0.00s"><span class="n mono">(03)</span><div><b>Industries we serve</b><small>Interactive horizontal scroll showcase</small></div><span class="lk"><i data-lucide="lock"></i></span></div><div class="hl-row" data-reveal style="--d:0.06s"><span class="n mono">(04)</span><div><b>Core values</b><small>What every batch carries with it</small></div><span class="lk"><i data-lucide="lock"></i></span></div><div class="hl-row" data-reveal style="--d:0.12s"><span class="n mono">(05)</span><div><b>In numbers</b><small>Animated company statistics</small></div><span class="lk"><i data-lucide="lock"></i></span></div><div class="hl-row" data-reveal style="--d:0.18s"><span class="n mono">(06)</span><div><b>Inside our plants</b><small>Photo gallery with parallax</small></div><span class="lk"><i data-lucide="lock"></i></span></div><div class="hl-row" data-reveal style="--d:0.24s"><span class="n mono">(07)</span><div><b>Certifications</b><small>Audits, licences &amp; memberships</small></div><span class="lk"><i data-lucide="lock"></i></span></div><div class="hl-row" data-reveal style="--d:0.30s"><span class="n mono">(08)</span><div><b>Customer voices</b><small>Testimonial slider</small></div><span class="lk"><i data-lucide="lock"></i></span></div><div class="hl-row" data-reveal style="--d:0.36s"><span class="n mono">(09)</span><div><b>Quick enquiry</b><small>Enquiry form with live Google Map</small></div><span class="lk"><i data-lucide="lock"></i></span></div></div>
     </div>
-  </section>
-
-  <!-- values -->
-  <section class="sec wrap">
-    <div class="sec-head">
-      <div><div class="label mono" data-reveal>(04) — Core values</div><h2 class="h2 serif" data-split data-reveal="split">What every batch<br><em>carries with it.</em></h2></div>
-      <a class="btn btn-ghost magnetic" data-quote data-reveal>Work with us <i data-lucide="arrow-right"></i></a>
-    </div>
-    <div class="values" id="values"></div>
-  </section>
-
-  <!-- stats -->
-  <section class="sec tight wrap">
-    <div class="label mono" data-reveal style="margin-bottom:26px">(05) — In numbers</div>
-    <div class="stats">
-      <div class="stat" data-reveal><b><span data-count="45">0</span><sup>+</sup></b><span>Years in manufacturing</span></div>
-      <div class="stat" data-reveal style="--d:.1s"><b><span data-count="36000">0</span></b><span>Tonnes produced per year</span></div>
-      <div class="stat" data-reveal style="--d:.2s"><b><span data-count="22">0</span></b><span>Export countries</span></div>
-      <div class="stat" data-reveal style="--d:.3s"><b><span data-count="850">0</span><sup>+</sup></b><span>Active customers</span></div>
-    </div>
-  </section>
-
-  <!-- facilities strip -->
-  <section class="sec tight wrap">
-    <div class="sec-head">
-      <div><div class="label mono" data-reveal>(06) — Inside our plants</div><h2 class="h2 serif" data-split data-reveal="split">Built to make it<br><em>the same, every time.</em></h2></div>
-      <a class="link" href="#/quality" data-reveal>Quality &amp; R&amp;D <i data-lucide="arrow-up-right"></i></a>
-    </div>
-    <div class="strip">
-      <figure class="ph" data-reveal="clip"><img data-img="plant" data-w="1200" alt="Process plant" data-parallax="0.12"><figcaption class="mono"><span>Reactor bay</span></figcaption></figure>
-      <figure class="ph" data-reveal="clip" style="--d:.1s"><img data-img="pipette" data-w="700" alt="Lab testing" data-parallax="0.12"><figcaption class="mono"><span>QC lab</span></figcaption></figure>
-      <figure class="ph" data-reveal="clip" style="--d:.2s"><img data-img="shelves" data-w="700" alt="Finished goods" data-parallax="0.12"><figcaption class="mono"><span>Finished goods</span></figcaption></figure>
-      <figure class="ph" data-reveal="clip" style="--d:.3s"><img data-img="port" data-w="1000" alt="Export port" data-parallax="0.12"><figcaption class="mono"><span>Export dispatch</span></figcaption></figure>
-    </div>
-  </section>
-
-  <!-- certifications -->
-  <section class="sec tight wrap">
-    <div class="sec-head">
-      <div><div class="label mono" data-reveal>(07) — Certifications &amp; memberships</div><h2 class="h2 serif" data-split data-reveal="split">Audited, licensed,<br><em>accountable.</em></h2></div>
-    </div>
-    <div class="certs" id="certs"></div>
-  </section>
-
-  <!-- testimonials -->
-  <section class="sec dark">
-    <div class="wrap quotes">
-      <div class="label mono" style="margin-bottom:40px">(08) — Customer voices · sample</div>
-      <div class="q-stage" id="qStage"></div>
-      <div class="q-nav"><button class="ibtn" id="qPrev" aria-label="Previous"><i data-lucide="arrow-left"></i></button><button class="ibtn" id="qNext" aria-label="Next"><i data-lucide="arrow-right"></i></button><div class="q-dots" id="qDots"></div></div>
-    </div>
-  </section>
-
-  <!-- quick enquiry -->
-  <section class="sec wrap">
-    <div class="sec-head">
-      <div><div class="label mono" data-reveal>(09) — Quick enquiry</div><h2 class="h2 serif" data-split data-reveal="split">Need a price,<br><em>a sample or a spec?</em></h2></div>
-      <p class="lead" data-reveal>Our sales desk replies within one working day with pricing, MOQ and lead time.</p>
-    </div>
-    <div class="qe">
-      <div data-reveal data-form-host="home"></div>
-      <div class="cinfo" data-reveal style="--d:.15s">
-        <a class="crow" href="#" data-demo="Dials the sales desk on mobile in the final build"><span class="ico"><i data-lucide="phone"></i></span><div><div class="mono">Sales desk</div><b>+91 00000 00000</b></div></a>
-        <a class="crow" href="#" data-demo="Opens the email client in the final build"><span class="ico"><i data-lucide="mail"></i></span><div><div class="mono">Email</div><b>sales@vireon.example</b></div></a>
-        <div class="map"><iframe loading="lazy" title="Vireon head office map" data-map="Makarpura GIDC, Vadodara, Gujarat"></iframe><div class="map-tag"><span>Head office · Makarpura GIDC, Vadodara</span><a href="https://www.google.com/maps/search/?api=1&query=Makarpura+GIDC+Vadodara" target="_blank" rel="noopener">Directions</a></div></div>
-      </div>
-    </div>
+    <div class="wrap hl-pages" data-reveal><span class="mono">Inner pages</span><a href="#/about"><i data-lucide="lock"></i>About</a><a href="#/products"><i data-lucide="lock"></i>Products · 30+ detail pages</a><a href="#/industries"><i data-lucide="lock"></i>Industries</a><a href="#/quality"><i data-lucide="lock"></i>Quality &amp; R&amp;D</a><a href="#/careers"><i data-lucide="lock"></i>Careers</a><a href="#/contact"><i data-lucide="lock"></i>Contact</a></div>
   </section>
 </section>
 
-<!-- =====================================================================
-     ABOUT
-     ===================================================================== -->
 <section class="page" data-page="about">
-  <div class="phero wrap">
-    <div class="crumb mono" data-reveal><a href="#/">Home</a><span>/</span><span>About</span></div>
-    <h1 class="serif" data-split data-reveal="split">Forty-five years<br>of <em>getting it right.</em></h1>
-    <div class="phero-row">
-      <div class="mono muted" data-reveal>Est. 1979 · Vadodara, Gujarat · Second generation</div>
-      <p data-reveal style="--d:.1s">What began as one sulphite reactor and a delivery tempo is now a three-plant group producing more than 36,000 tonnes a year — still run by the family that started it, still answering the phone on the second ring.</p>
+  <div class="lockpg dark">
+    <div class="lock-ghost" aria-hidden="true"><span class="" style="grid-column:span 7;grid-row:span 3;animation-delay:-0.0s"></span><span class="l" style="grid-column:span 5;grid-row:span 2;animation-delay:-1.3s"></span><span class="" style="grid-column:span 5;grid-row:span 1;animation-delay:-2.6s"></span><span class="" style="grid-column:span 4;grid-row:span 2;animation-delay:-3.9s"></span><span class="" style="grid-column:span 4;grid-row:span 2;animation-delay:-5.2s"></span><span class="l" style="grid-column:span 4;grid-row:span 2;animation-delay:-6.5s"></span><span class="" style="grid-column:span 12;grid-row:span 1;animation-delay:-7.8s"></span></div>
+    <div class="lock-inner wrap">
+      <div class="label mono" data-reveal>(02) — About</div>
+      <h1 class="lock-title serif" data-split data-reveal="split">About <em>the company.</em></h1>
+      <div class="lock-card glass" data-reveal style="--d:.3s">
+        <div class="lock-ic"><i data-lucide="lock-keyhole"></i></div>
+        <div>
+          <b>Designed and ready, revealed after design approval.</b>
+          <p>This page is part of the full design. Here is what it includes:</p>
+          <ul><li>Company story &amp; milestone timeline</li><li>Leadership message</li><li>Manufacturing units with photo tours</li><li>Mission, vision &amp; values</li><li>Export reach by region</li></ul>
+        </div>
+      </div>
+      <div class="lock-actions" data-reveal style="--d:.4s">
+        <a class="btn btn-lime magnetic" href="#/"><i data-lucide="arrow-left"></i>Back to preview</a>
+        <span class="lock-note mono"><i data-lucide="users"></i>About · full page</span>
+      </div>
     </div>
   </div>
-  <div class="wrap"><figure class="ph wide" data-reveal="clip"><img data-img="refinery" data-w="2000" alt="Chemical manufacturing site" data-parallax="0.15"><figcaption class="mono"><span>Unit 2 · Dahej</span><span>Visual placeholder</span></figcaption></figure></div>
-
-  <section class="sec wrap">
-    <div class="two">
-      <div><div class="label mono" data-reveal>(01) — Our story</div></div>
-      <div class="body">
-        <p data-reveal>Most chemical suppliers compete on price per kilo. We compete on what happens after the drum is opened — whether the assay matches the label, whether the next batch matches this one, and whether someone picks up when it doesn't.</p>
-        <p data-reveal>That focus took us from regional dealers to direct supply for multinational manufacturers, and from Gujarat to customers across the Gulf, Africa, South-East Asia and Europe.</p>
-        <p data-reveal>Today the group runs three manufacturing units, an NABL-standard QC laboratory and a dedicated export cell — and the founder still reviews every new customer's first order.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec tight wrap">
-    <div class="sec-head"><h2 class="h2 serif" data-split data-reveal="split">Milestones,<br><em>one reaction at a time.</em></h2></div>
-    <div class="tl" id="tl">
-      <div class="tl-item"><div class="yr">1979</div><div><h4>One reactor, one product</h4><p>Vireon starts producing sodium metabisulphite for textile mills around Vadodara.</p></div></div>
-      <div class="tl-item"><div class="yr">1991</div><div><h4>Silicates &amp; phosphates</h4><p>A second production line adds metasilicates and phosphates for detergent and metal-cleaning customers.</p></div></div>
-      <div class="tl-item"><div class="yr">2003</div><div><h4>First exports</h4><p>Shipments begin to the UAE and Kenya; an export cell and ISO 9001 certification follow.</p></div></div>
-      <div class="tl-item"><div class="yr">2012</div><div><h4>Unit 2 at Dahej</h4><p>A chlorination plant for chloro-acetyl intermediates serving pharma and agrochemical makers.</p></div></div>
-      <div class="tl-item"><div class="yr">2019</div><div><h4>Unit 3 at Sanand</h4><p>A dedicated food-grade facility with FSSAI licensing and Halal certification for select grades.</p></div></div>
-      <div class="tl-item"><div class="yr">2026</div><div><h4>Today</h4><p>30+ products, 22 countries, 850+ customers and a zero-liquid-discharge commitment across all sites.</p></div></div>
-    </div>
-  </section>
-
-  <section class="sec dark">
-    <div class="wrap">
-      <div class="sec-head"><h2 class="h2 serif" data-split data-reveal="split">Mission, vision<br><em>&amp; promise.</em></h2></div>
-      <div class="mvp">
-        <div data-reveal><span class="mono">Mission</span><h3>Dependable chemistry</h3><p>Supply industrial and speciality chemicals that perform exactly to specification, every batch, every time.</p></div>
-        <div data-reveal style="--d:.1s"><span class="mono">Vision</span><h3>A trusted global partner</h3><p>Be the first call for manufacturers who cannot afford a bad batch — in India and in every market we ship to.</p></div>
-        <div data-reveal style="--d:.2s"><span class="mono">Promise</span><h3>Nothing hidden</h3><p>Full traceability, a COA with every consignment and honest lead times — even when the answer is "not yet".</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec wrap">
-    <div class="sec-head">
-      <div><div class="label mono" data-reveal>(03) — Group &amp; manufacturing units</div><h2 class="h2 serif" data-split data-reveal="split">Three plants,<br><em>one quality system.</em></h2></div>
-    </div>
-    <div class="units" id="unitCards"></div>
-  </section>
-
-  <section class="sec tight wrap">
-    <div class="sec-head">
-      <div><div class="label mono" data-reveal>(04) — Global footprint</div><h2 class="h2 serif" data-split data-reveal="split">Shipped to<br><em>22 countries.</em></h2></div>
-      <figure class="ph" data-reveal="clip" style="width:min(420px,100%);height:220px"><img data-img="portAerial" data-w="900" alt="Container port" data-parallax="0.1"></figure>
-    </div>
-    <div class="regions" id="regions"></div>
-  </section>
-
-  <section class="sec wrap">
-    <div class="sec-head"><div><div class="label mono" data-reveal>(05) — How we sell</div><h2 class="h2 serif" data-split data-reveal="split">Direct, or through<br><em>people you trust.</em></h2></div></div>
-    <div class="model">
-      <div data-reveal><i data-lucide="factory"></i><h3>Direct supply</h3><p>Annual rate contracts with multinational and large domestic manufacturers — dedicated account manager, scheduled dispatches and vendor-managed inventory on request.</p></div>
-      <div data-reveal style="--d:.1s"><i data-lucide="handshake"></i><h3>Dealer network</h3><p>Authorised dealers and distributors across 14 Indian states and 9 export markets, stocked and trained to serve smaller-volume buyers quickly.</p></div>
-    </div>
-  </section>
-
-  <section class="sec tight wrap">
-    <div class="label mono" data-reveal style="margin-bottom:26px">(06) — Leadership</div>
-    <div class="people">
-      <div class="person" data-reveal><span class="avatar">MD</span><div><b>Managing Director</b><span class="muted">Strategy &amp; key accounts</span></div></div>
-      <div class="person" data-reveal style="--d:.1s"><span class="avatar">DO</span><div><b>Director — Operations</b><span class="muted">Plants, EHS &amp; supply chain</span></div></div>
-      <div class="person" data-reveal style="--d:.2s"><span class="avatar">HE</span><div><b>Head — Exports</b><span class="muted">International business</span></div></div>
-    </div>
-  </section>
 </section>
 
-<!-- =====================================================================
-     PRODUCTS
-     ===================================================================== -->
 <section class="page" data-page="products">
-  <div class="phero wrap" style="padding-bottom:36px">
-    <div class="crumb mono" data-reveal><a href="#/">Home</a><span>/</span><span>Products</span></div>
-    <h1 class="serif" data-split data-reveal="split">The product<br><em>catalogue.</em></h1>
-  </div>
-  <section class="wrap" style="padding-bottom:clamp(90px,12vw,160px)">
-    <div class="controls">
-      <div class="ctl-row"><div class="chips" id="chips"></div></div>
-      <div class="ctl-row">
-        <div class="chips">
-          <select class="sel-s" id="fInd" aria-label="Filter by industry"></select>
-          <select class="sel-s" id="fGrade" aria-label="Filter by grade"><option value="">All grades</option><option>Industrial</option><option>Food</option><option>Pharma</option><option>Agri</option></select>
-          <select class="sel-s" id="fForm" aria-label="Filter by form"><option value="">All forms</option><option>Powder</option><option>Liquid</option><option>Crystals</option><option>Granules</option><option>Flakes</option></select>
-        </div>
-        <div class="chips" style="align-items:center">
-          <label class="search"><i data-lucide="search"></i><input id="q" type="search" placeholder="Name, formula or CAS no…" aria-label="Search products"></label>
-          <div class="seg" id="view"><button class="on" data-v="grid"><i data-lucide="layout-grid"></i>Grid</button><button data-v="table"><i data-lucide="list"></i>Table</button></div>
+  <div class="lockpg dark">
+    <div class="lock-ghost" aria-hidden="true"><span class="l" style="grid-column:span 4;grid-row:span 2;animation-delay:-0.0s"></span><span class="" style="grid-column:span 8;grid-row:span 3;animation-delay:-1.3s"></span><span class="" style="grid-column:span 4;grid-row:span 1;animation-delay:-2.6s"></span><span class="" style="grid-column:span 3;grid-row:span 2;animation-delay:-3.9s"></span><span class="" style="grid-column:span 3;grid-row:span 2;animation-delay:-5.2s"></span><span class="" style="grid-column:span 3;grid-row:span 2;animation-delay:-6.5s"></span><span class="l" style="grid-column:span 3;grid-row:span 2;animation-delay:-7.8s"></span></div>
+    <div class="lock-inner wrap">
+      <div class="label mono" data-reveal>(03) — Products</div>
+      <h1 class="lock-title serif" data-split data-reveal="split">The full <em>catalogue.</em></h1>
+      <div class="lock-card glass" data-reveal style="--d:.3s">
+        <div class="lock-ic"><i data-lucide="lock-keyhole"></i></div>
+        <div>
+          <b>Designed and ready, revealed after design approval.</b>
+          <p>This page is part of the full design. Here is what it includes:</p>
+          <ul><li>Catalogue of 30+ products in 6 families</li><li>Filters by family, industry, grade &amp; form</li><li>Grid and table views</li><li>Instant search by name, formula or CAS no.</li></ul>
         </div>
       </div>
+      <div class="lock-actions" data-reveal style="--d:.4s">
+        <a class="btn btn-lime magnetic" href="#/"><i data-lucide="arrow-left"></i>Back to preview</a>
+        <span class="lock-note mono"><i data-lucide="flask-conical"></i>Products · full page</span>
+      </div>
     </div>
-    <div class="count mono"><span id="count"></span><button id="reset" class="link" style="border:0">Reset filters</button></div>
-    <div id="plist"></div>
-  </section>
+  </div>
 </section>
 
-<!-- =====================================================================
-     PRODUCT DETAIL
-     ===================================================================== -->
 <section class="page" data-page="product">
-  <div class="wrap" id="pd" style="padding-top:clamp(120px,16vh,170px);padding-bottom:clamp(90px,12vw,160px)"></div>
+  <div class="lockpg dark">
+    <div class="lock-ghost" aria-hidden="true"><span class="" style="grid-column:span 6;grid-row:span 2;animation-delay:-0.0s"></span><span class="" style="grid-column:span 6;grid-row:span 2;animation-delay:-1.3s"></span><span class="l" style="grid-column:span 3;grid-row:span 2;animation-delay:-2.6s"></span><span class="" style="grid-column:span 3;grid-row:span 2;animation-delay:-3.9s"></span><span class="" style="grid-column:span 3;grid-row:span 2;animation-delay:-5.2s"></span><span class="" style="grid-column:span 3;grid-row:span 2;animation-delay:-6.5s"></span><span class="" style="grid-column:span 8;grid-row:span 1;animation-delay:-7.8s"></span><span class="l" style="grid-column:span 4;grid-row:span 1;animation-delay:-0.1s"></span></div>
+    <div class="lock-inner wrap">
+      <div class="label mono" data-reveal>(03) — Product details</div>
+      <h1 class="lock-title serif" data-split data-reveal="split">Every product, <em>in detail.</em></h1>
+      <div class="lock-card glass" data-reveal style="--d:.3s">
+        <div class="lock-ic"><i data-lucide="lock-keyhole"></i></div>
+        <div>
+          <b>Designed and ready, revealed after design approval.</b>
+          <p>This page is part of the full design. Here is what it includes:</p>
+          <ul><li>Overview &amp; typical applications</li><li>Specification table</li><li>Packaging &amp; storage options</li><li>TDS / SDS downloads</li><li>One-click quote &amp; WhatsApp enquiry</li></ul>
+        </div>
+      </div>
+      <div class="lock-actions" data-reveal style="--d:.4s">
+        <a class="btn btn-lime magnetic" href="#/"><i data-lucide="arrow-left"></i>Back to preview</a>
+        <span class="lock-note mono"><i data-lucide="file-text"></i>Product details · full page</span>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- =====================================================================
-     INDUSTRIES
-     ===================================================================== -->
 <section class="page" data-page="industries">
-  <div class="phero wrap">
-    <div class="crumb mono" data-reveal><a href="#/">Home</a><span>/</span><span>Industries</span></div>
-    <h1 class="serif" data-split data-reveal="split">Where our<br>chemistry <em>works.</em></h1>
-    <div class="phero-row">
-      <div class="mono muted" data-reveal>9 industries · Click a card to see its products</div>
-      <p data-reveal style="--d:.1s">Each sector has its own impurities to avoid, its own approvals to hold and its own idea of "urgent". We keep a specialist for each one.</p>
+  <div class="lockpg dark">
+    <div class="lock-ghost" aria-hidden="true"><span class="" style="grid-column:span 5;grid-row:span 3;animation-delay:-0.0s"></span><span class="l" style="grid-column:span 7;grid-row:span 1;animation-delay:-1.3s"></span><span class="" style="grid-column:span 7;grid-row:span 2;animation-delay:-2.6s"></span><span class="" style="grid-column:span 4;grid-row:span 2;animation-delay:-3.9s"></span><span class="l" style="grid-column:span 4;grid-row:span 2;animation-delay:-5.2s"></span><span class="" style="grid-column:span 4;grid-row:span 2;animation-delay:-6.5s"></span></div>
+    <div class="lock-inner wrap">
+      <div class="label mono" data-reveal>(04) — Industries</div>
+      <h1 class="lock-title serif" data-split data-reveal="split">Industries <em>we serve.</em></h1>
+      <div class="lock-card glass" data-reveal style="--d:.3s">
+        <div class="lock-ic"><i data-lucide="lock-keyhole"></i></div>
+        <div>
+          <b>Designed and ready, revealed after design approval.</b>
+          <p>This page is part of the full design. Here is what it includes:</p>
+          <ul><li>9 industry sectors</li><li>Products matched to each sector</li><li>Direct links into the filtered catalogue</li></ul>
+        </div>
+      </div>
+      <div class="lock-actions" data-reveal style="--d:.4s">
+        <a class="btn btn-lime magnetic" href="#/"><i data-lucide="arrow-left"></i>Back to preview</a>
+        <span class="lock-note mono"><i data-lucide="factory"></i>Industries · full page</span>
+      </div>
     </div>
   </div>
-  <section class="wrap" style="padding-bottom:clamp(90px,12vw,160px)">
-    <div class="igrid" id="indGrid"></div>
-  </section>
 </section>
 
-<!-- =====================================================================
-     QUALITY & R&D
-     ===================================================================== -->
 <section class="page" data-page="quality">
-  <div class="phero wrap">
-    <div class="crumb mono" data-reveal><a href="#/">Home</a><span>/</span><span>Quality &amp; R&amp;D</span></div>
-    <h1 class="serif" data-split data-reveal="split">Tested before<br>it's <em>trusted.</em></h1>
-    <div class="phero-row">
-      <div class="mono muted" data-reveal>QC laboratory · R&amp;D · Packaging · Systems</div>
-      <p data-reveal style="--d:.1s">Quality isn't a department at Vireon — it is a checkpoint at every stage between the raw-material gate and your receiving dock.</p>
+  <div class="lockpg dark">
+    <div class="lock-ghost" aria-hidden="true"><span class="" style="grid-column:span 7;grid-row:span 3;animation-delay:-0.0s"></span><span class="l" style="grid-column:span 5;grid-row:span 2;animation-delay:-1.3s"></span><span class="" style="grid-column:span 5;grid-row:span 1;animation-delay:-2.6s"></span><span class="" style="grid-column:span 4;grid-row:span 2;animation-delay:-3.9s"></span><span class="" style="grid-column:span 4;grid-row:span 2;animation-delay:-5.2s"></span><span class="l" style="grid-column:span 4;grid-row:span 2;animation-delay:-6.5s"></span><span class="" style="grid-column:span 12;grid-row:span 1;animation-delay:-7.8s"></span></div>
+    <div class="lock-inner wrap">
+      <div class="label mono" data-reveal>(05) — Quality &amp; R&amp;D</div>
+      <h1 class="lock-title serif" data-split data-reveal="split">Quality <em>&amp; R&amp;D.</em></h1>
+      <div class="lock-card glass" data-reveal style="--d:.3s">
+        <div class="lock-ic"><i data-lucide="lock-keyhole"></i></div>
+        <div>
+          <b>Designed and ready, revealed after design approval.</b>
+          <p>This page is part of the full design. Here is what it includes:</p>
+          <ul><li>Step-by-step quality-control process</li><li>Laboratory &amp; testing capability</li><li>Certifications &amp; licences</li><li>Packaging options</li><li>R&amp;D focus areas</li></ul>
+        </div>
+      </div>
+      <div class="lock-actions" data-reveal style="--d:.4s">
+        <a class="btn btn-lime magnetic" href="#/"><i data-lucide="arrow-left"></i>Back to preview</a>
+        <span class="lock-note mono"><i data-lucide="microscope"></i>Quality &amp; R&amp;D · full page</span>
+      </div>
     </div>
   </div>
-
-  <section class="sec tight wrap">
-    <div class="split">
-      <figure class="ph" data-reveal="clip" style="height:clamp(360px,44vw,620px)"><img data-img="microscopeWoman" data-w="1200" alt="Analyst in QC laboratory" data-parallax="0.1"></figure>
-      <div>
-        <div class="label mono" data-reveal>(01) — Quality control</div>
-        <h2 class="h3" data-reveal style="margin:20px 0 18px">An in-house lab that signs off every batch.</h2>
-        <p class="lead" data-reveal>Our laboratory runs wet chemistry and instrumental analysis — titration, UV-Vis, AAS, moisture and particle size — on raw materials, in-process samples and finished goods.</p>
-        <ul class="checks" data-reveal>
-          <li><i data-lucide="check"></i>Incoming raw materials quarantined until tested</li>
-          <li><i data-lucide="check"></i>In-process checks at every critical step</li>
-          <li><i data-lucide="check"></i>Certificate of analysis with every consignment</li>
-          <li><i data-lucide="check"></i>Retained samples &amp; full batch traceability for 3 years</li>
-          <li><i data-lucide="check"></i>Instruments calibrated against external standards</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec dark">
-    <div class="wrap">
-      <div class="sec-head"><div><div class="label mono" data-reveal>(02) — The checkpoint path</div><h2 class="h2 serif" data-split data-reveal="split">Five gates<br><em>between us and you.</em></h2></div></div>
-      <div class="steps" id="steps"></div>
-    </div>
-  </section>
-
-  <section class="sec wrap">
-    <div class="split rev">
-      <figure class="ph" data-reveal="clip" style="height:clamp(360px,44vw,620px)"><img data-img="beaker" data-w="1200" alt="R&amp;D beaker" data-parallax="0.1"></figure>
-      <div>
-        <div class="label mono" data-reveal>(03) — Research &amp; development</div>
-        <h2 class="h3" data-reveal style="margin:20px 0 18px">Better processes, not just new products.</h2>
-        <p class="lead" data-reveal>Our R&amp;D team works on two fronts: developing custom grades for customer applications, and re-engineering our own processes to use less energy, less water and fewer hazardous inputs.</p>
-        <ul class="checks" data-reveal>
-          <li><i data-lucide="check"></i>Custom particle size, purity and packaging grades</li>
-          <li><i data-lucide="check"></i>Application trials in customer conditions</li>
-          <li><i data-lucide="check"></i>Process redesign for zero liquid discharge</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec tight wrap">
-    <div class="sec-head"><div><div class="label mono" data-reveal>(04) — Packaging</div><h2 class="h2 serif" data-split data-reveal="split">Packed for the<br><em>journey ahead.</em></h2></div><p class="lead" data-reveal>UN-approved packaging for hazardous goods, moisture barriers for hygroscopic salts, and private labelling on request.</p></div>
-    <div class="packs" id="packOpts"></div>
-  </section>
-
-  <section class="sec wrap">
-    <div class="sec-head"><div><div class="label mono" data-reveal>(05) — Certifications</div><h2 class="h2 serif" data-split data-reveal="split">Systems you<br><em>can audit.</em></h2></div></div>
-    <div class="certs" id="certs2"></div>
-  </section>
-
-  <section class="sec tight wrap">
-    <div class="label mono" data-reveal style="margin-bottom:26px">(06) — Downloads</div>
-    <div class="dl" data-reveal>
-      <a href="#" data-demo="Company brochure PDF downloads in the final build"><span class="l"><span class="ibtn"><i data-lucide="file-text"></i></span><span><b>Company brochure</b><small>PDF · 4.2 MB</small></span></span><i data-lucide="download"></i></a>
-      <a href="#" data-demo="Certificate PDFs download in the final build"><span class="l"><span class="ibtn"><i data-lucide="award"></i></span><span><b>ISO certificates</b><small>PDF · 1.1 MB</small></span></span><i data-lucide="download"></i></a>
-      <a href="#" data-demo="Product catalogue PDF downloads in the final build"><span class="l"><span class="ibtn"><i data-lucide="book-open"></i></span><span><b>Product catalogue 2026</b><small>PDF · 6.8 MB</small></span></span><i data-lucide="download"></i></a>
-    </div>
-  </section>
 </section>
 
-<!-- =====================================================================
-     CAREERS
-     ===================================================================== -->
 <section class="page" data-page="careers">
-  <div class="phero wrap">
-    <div class="crumb mono" data-reveal><a href="#/">Home</a><span>/</span><span>Careers</span></div>
-    <h1 class="serif" data-split data-reveal="split">Build a career<br>in <em>chemistry.</em></h1>
-    <div class="phero-row">
-      <div class="mono muted" data-reveal>4 open positions · Vadodara, Dahej, Sanand</div>
-      <p data-reveal style="--d:.1s">We hire chemists, engineers and sales people who like solving real problems — and we keep them. Our average tenure is over nine years.</p>
+  <div class="lockpg dark">
+    <div class="lock-ghost" aria-hidden="true"><span class="l" style="grid-column:span 4;grid-row:span 2;animation-delay:-0.0s"></span><span class="" style="grid-column:span 8;grid-row:span 3;animation-delay:-1.3s"></span><span class="" style="grid-column:span 4;grid-row:span 1;animation-delay:-2.6s"></span><span class="" style="grid-column:span 3;grid-row:span 2;animation-delay:-3.9s"></span><span class="" style="grid-column:span 3;grid-row:span 2;animation-delay:-5.2s"></span><span class="" style="grid-column:span 3;grid-row:span 2;animation-delay:-6.5s"></span><span class="l" style="grid-column:span 3;grid-row:span 2;animation-delay:-7.8s"></span></div>
+    <div class="lock-inner wrap">
+      <div class="label mono" data-reveal>(06) — Careers</div>
+      <h1 class="lock-title serif" data-split data-reveal="split">Build a career <em>with us.</em></h1>
+      <div class="lock-card glass" data-reveal style="--d:.3s">
+        <div class="lock-ic"><i data-lucide="lock-keyhole"></i></div>
+        <div>
+          <b>Designed and ready, revealed after design approval.</b>
+          <p>This page is part of the full design. Here is what it includes:</p>
+          <ul><li>Life at the company</li><li>Open roles with full details</li><li>Application form with CV upload</li><li>Perks &amp; benefits</li></ul>
+        </div>
+      </div>
+      <div class="lock-actions" data-reveal style="--d:.4s">
+        <a class="btn btn-lime magnetic" href="#/"><i data-lucide="arrow-left"></i>Back to preview</a>
+        <span class="lock-note mono"><i data-lucide="briefcase"></i>Careers · full page</span>
+      </div>
     </div>
   </div>
-  <div class="wrap"><figure class="ph wide" data-reveal="clip"><img data-img="goggles" data-w="2000" alt="Chemist in safety goggles" data-parallax="0.15"></figure></div>
-  <section class="sec wrap">
-    <div class="label mono" data-reveal style="margin-bottom:26px">(01) — Why Vireon</div>
-    <div class="perks" id="perks"></div>
-  </section>
-  <section class="sec tight wrap">
-    <div class="sec-head"><div><div class="label mono" data-reveal>(02) — Open positions</div><h2 class="h2 serif" data-split data-reveal="split">Current<br><em>openings.</em></h2></div></div>
-    <div class="acc" id="jobs" data-reveal></div>
-  </section>
-  <section class="sec wrap" id="apply">
-    <div class="qe">
-      <div>
-        <div class="label mono" data-reveal>(03) — Apply</div>
-        <h2 class="h2 serif" data-split data-reveal="split" style="margin:22px 0 40px">Send us<br><em>your CV.</em></h2>
-        <form class="form" id="careerForm" novalidate data-reveal>
-          <div class="f"><input id="cName" placeholder=" " required><label for="cName">Full name *</label><span class="ln"></span><span class="msg">Required</span></div>
-          <div class="f"><input id="cMail" type="email" placeholder=" " required><label for="cMail">Email *</label><span class="ln"></span><span class="msg">Valid email</span></div>
-          <div class="f"><input id="cPhone" type="tel" placeholder=" "><label for="cPhone">Phone</label><span class="ln"></span></div>
-          <div class="f"><input id="cCity" placeholder=" "><label for="cCity">Current city</label><span class="ln"></span></div>
-          <div class="f full sel"><select id="cRole"></select><label for="cRole">Position</label><span class="ln"></span></div>
-          <label class="drop" id="drop"><input type="file" id="cv" accept=".pdf,.doc,.docx"><span class="ico"><i data-lucide="upload"></i></span><span><b id="cvName">Attach your CV</b><small>PDF or Word · up to 5 MB · drag &amp; drop</small></span></label>
-          <div class="form-foot"><p>We review every application and reply within two weeks.</p><button class="btn btn-ink magnetic" type="submit">Submit application <i data-lucide="arrow-right"></i><span class="spin"></span></button></div>
-        </form>
-        <div class="success" id="careerOk"><svg class="ok" viewBox="0 0 96 96"><circle cx="48" cy="48" r="48"/><path d="M30 49l12 12 25-26"/></svg><h3>Application received.</h3><p>Thank you — our HR team will be in touch. (Prototype — nothing was sent.)</p><button class="btn btn-ghost" data-reset="careerForm">Submit another</button></div>
-      </div>
-      <div class="cinfo" data-reveal style="--d:.15s;align-self:end">
-        <figure class="ph" style="height:340px"><img data-img="meeting" data-w="900" alt="Team meeting"></figure>
-        <a class="crow" href="#" data-demo="Opens the email client in the final build"><span class="ico"><i data-lucide="mail"></i></span><div><div class="mono">HR team</div><b>careers@vireon.example</b></div></a>
-      </div>
-    </div>
-  </section>
 </section>
 
-<!-- =====================================================================
-     CONTACT
-     ===================================================================== -->
 <section class="page" data-page="contact">
-  <div class="phero wrap" style="padding-bottom:50px">
-    <div class="crumb mono" data-reveal><a href="#/">Home</a><span>/</span><span>Contact</span></div>
-    <h1 class="serif" data-split data-reveal="split">Let's talk<br><em>chemistry.</em></h1>
-  </div>
-  <section class="wrap" style="padding-bottom:clamp(60px,8vw,110px)">
-    <div class="depts" id="depts"></div>
-  </section>
-  <section class="sec tight wrap">
-    <div class="sec-head"><div><div class="label mono" data-reveal>(01) — Manufacturing units</div><h2 class="h2 serif" data-split data-reveal="split">Visit a<br><em>plant.</em></h2></div></div>
-    <div class="unit-tabs" data-reveal>
-      <div class="ulist" id="ulist"></div>
-      <div class="map"><iframe loading="lazy" id="unitMap" title="Manufacturing unit map"></iframe></div>
-    </div>
-  </section>
-  <section class="sec wrap">
-    <div class="qe">
-      <div><div class="label mono" data-reveal>(02) — Send an enquiry</div><h2 class="h2 serif" data-split data-reveal="split" style="margin:22px 0 40px">Tell us what<br><em>you need.</em></h2><div data-reveal data-form-host="contact"></div></div>
-      <div data-reveal style="--d:.15s">
-        <div class="label mono" style="margin-bottom:22px">(03) — Common questions</div>
-        <div class="acc" id="faq"></div>
+  <div class="lockpg dark">
+    <div class="lock-ghost" aria-hidden="true"><span class="" style="grid-column:span 6;grid-row:span 2;animation-delay:-0.0s"></span><span class="" style="grid-column:span 6;grid-row:span 2;animation-delay:-1.3s"></span><span class="l" style="grid-column:span 3;grid-row:span 2;animation-delay:-2.6s"></span><span class="" style="grid-column:span 3;grid-row:span 2;animation-delay:-3.9s"></span><span class="" style="grid-column:span 3;grid-row:span 2;animation-delay:-5.2s"></span><span class="" style="grid-column:span 3;grid-row:span 2;animation-delay:-6.5s"></span><span class="" style="grid-column:span 8;grid-row:span 1;animation-delay:-7.8s"></span><span class="l" style="grid-column:span 4;grid-row:span 1;animation-delay:-0.1s"></span></div>
+    <div class="lock-inner wrap">
+      <div class="label mono" data-reveal>(07) — Contact</div>
+      <h1 class="lock-title serif" data-split data-reveal="split">Let's <em>talk.</em></h1>
+      <div class="lock-card glass" data-reveal style="--d:.3s">
+        <div class="lock-ic"><i data-lucide="lock-keyhole"></i></div>
+        <div>
+          <b>Designed and ready, revealed after design approval.</b>
+          <p>This page is part of the full design. Here is what it includes:</p>
+          <ul><li>Department-wise contacts</li><li>All plant locations with live maps</li><li>Enquiry form</li><li>Frequently asked questions</li></ul>
+        </div>
+      </div>
+      <div class="lock-actions" data-reveal style="--d:.4s">
+        <a class="btn btn-lime magnetic" href="#/"><i data-lucide="arrow-left"></i>Back to preview</a>
+        <span class="lock-note mono"><i data-lucide="phone"></i>Contact · full page</span>
       </div>
     </div>
-  </section>
+  </div>
 </section>
 
-<!-- =====================================================================
-     UI KIT (component library for handoff)
-     ===================================================================== -->
 <section class="page" data-page="ui">
-  <div class="phero wrap" style="padding-bottom:30px">
-    <div class="crumb mono" data-reveal><a href="#/">Home</a><span>/</span><span>UI kit</span></div>
-    <h1 class="serif" data-split data-reveal="split">Design<br><em>system.</em></h1>
-    <div class="phero-row"><div class="mono muted" data-reveal>Reusable components · tokens · type</div><p data-reveal>Every block on this site is built from these parts, so new pages can be assembled quickly and stay consistent.</p></div>
-  </div>
-  <section class="wrap" style="padding-bottom:120px">
-    <div class="kit">
-      <nav class="mono"><a href="#k-color" data-anchor>Colour</a><a href="#k-type" data-anchor>Typography</a><a href="#k-btn" data-anchor>Buttons</a><a href="#k-chip" data-anchor>Chips &amp; tags</a><a href="#k-card" data-anchor>Cards</a><a href="#k-form" data-anchor>Forms</a><a href="#k-acc" data-anchor>Accordion</a><a href="#k-motion" data-anchor>Motion</a></nav>
-      <div id="kit"></div>
+  <div class="lockpg dark">
+    <div class="lock-ghost" aria-hidden="true"><span class="" style="grid-column:span 5;grid-row:span 3;animation-delay:-0.0s"></span><span class="l" style="grid-column:span 7;grid-row:span 1;animation-delay:-1.3s"></span><span class="" style="grid-column:span 7;grid-row:span 2;animation-delay:-2.6s"></span><span class="" style="grid-column:span 4;grid-row:span 2;animation-delay:-3.9s"></span><span class="l" style="grid-column:span 4;grid-row:span 2;animation-delay:-5.2s"></span><span class="" style="grid-column:span 4;grid-row:span 2;animation-delay:-6.5s"></span></div>
+    <div class="lock-inner wrap">
+      <div class="label mono" data-reveal>(08) — Design system</div>
+      <h1 class="lock-title serif" data-split data-reveal="split">The design <em>system.</em></h1>
+      <div class="lock-card glass" data-reveal style="--d:.3s">
+        <div class="lock-ic"><i data-lucide="lock-keyhole"></i></div>
+        <div>
+          <b>Designed and ready, revealed after design approval.</b>
+          <p>This page is part of the full design. Here is what it includes:</p>
+          <ul><li>Colours &amp; typography</li><li>Buttons, cards &amp; form fields</li><li>Motion &amp; interaction rules</li></ul>
+        </div>
+      </div>
+      <div class="lock-actions" data-reveal style="--d:.4s">
+        <a class="btn btn-lime magnetic" href="#/"><i data-lucide="arrow-left"></i>Back to preview</a>
+        <span class="lock-note mono"><i data-lucide="palette"></i>Design system · full page</span>
+      </div>
     </div>
-  </section>
+  </div>
 </section>
 
 </main>
@@ -1287,7 +1132,7 @@ html.no-gsap .hs-bar,html.no-gsap .hs-meta{display:none}
   <span class="wa-tip">Chat with sales</span>
 </a>
 <button class="totop" id="totop" aria-label="Back to top"><svg class="prog" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" pathLength="1" stroke-dasharray="1" id="topProg" stroke-dashoffset="1"/></svg><i data-lucide="arrow-up"></i></button>
-<div class="proto mono"><i></i>Prototype v0.2 · Design review</div>
+<div class="proto mono"><i></i>Design preview · Limited access</div>
 <div class="toast" id="toast"></div>
 
 <!-- External libraries (all optional — the site degrades gracefully without them) -->
@@ -1301,7 +1146,7 @@ html.no-gsap .hs-bar,html.no-gsap .hs-meta{display:none}
 /* =====================================================================
    0. ENV & HELPERS
    ===================================================================== */
-const $ = (s, r = document) => r.querySelector(s);
+const $ = (s, r = document) => r.querySelector(s) || (/^#[\w-]+$/.test(s) ? document.createElement('div') : null);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -1392,52 +1237,21 @@ const P = RAW.map(([id,name,f,cas,fam,form,grades,assay,uses,inds],i) => ({id,na
 const fsz = p => { const n = plain(p.f).length; return n > 14 ? 'xl' : n > 9 ? 'lg' : ''; };
 const lc = t => /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t;
 const plain = h => h.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&');
-const VALUES = [
-  ['heart-handshake','Customer first','We plan production around your schedule, not ours — and tell you early when something changes.'],
-  ['shield-check','Quality is priority','No batch leaves without a passing COA. No exceptions, no "just this once".'],
-  ['flame','Commitment','Forty-five years of showing up — through shortages, monsoons and midnight dispatches.'],
-  ['users','People-oriented','Safe plants, fair pay and long careers. Our average employee tenure is over nine years.'],
-  ['handshake','Loyalty','Many of our first customers from 1979 still buy from us. We intend to keep it that way.'],
-  ['scale','Respect','For our people, our neighbours and the environment we share — zero liquid discharge across all sites.']
-];
-const CERTS = [
-  ['badge-check','ISO 9001:2015','Quality management'],['leaf','ISO 14001:2015','Environmental management'],
-  ['hard-hat','ISO 45001:2018','Occupational health &amp; safety'],['wheat','FSSAI licensed','Food-grade products'],
-  ['star','Halal certified','Select food grades'],['globe','CHEMEXCIL member','Export promotion council'],
-  ['building-2','FIEO member','Federation of exporters'],['recycle','GPCB consent','Zero liquid discharge']
-];
-const QUOTES = [
-  ['We switched our dechlorination chemistry to Vireon three years ago and haven\'t had a single off-spec batch since. The COA always matches our incoming test.','PH','Plant Head','Municipal water utility · Gujarat'],
-  ['Their export team handled documentation, UN packaging and a tight vessel cut-off without us chasing once. That is rare.','PM','Procurement Manager','Detergent manufacturer · UAE'],
-  ['For chloroacetyl chloride, purity and consistency are everything. Vireon is the supplier our QA team never has to talk about.','QA','Head of Quality','API manufacturer · Hyderabad']
-];
+const VALUES = [];
+const CERTS = [];
+const QUOTES = [];
 const UNITS = [
   {n:'Unit 1 — Vadodara', a:'Plot 42, Makarpura GIDC, Vadodara, Gujarat', q:'Makarpura GIDC, Vadodara, Gujarat', img:'plant', t:'Head office, sulphites & silicates. Our original site, modernised in 2016.', tags:['HQ','Sulphites','Silicates','QC lab']},
   {n:'Unit 2 — Dahej', a:'Dahej SEZ, Bharuch, Gujarat', q:'Dahej SEZ, Bharuch, Gujarat', img:'refinery', t:'Chlorination plant for chloro-acetyls, organics and oilfield chemicals.', tags:['Chlorination','Organics','Oilfield']},
   {n:'Unit 3 — Sanand', a:'Sanand GIDC, Ahmedabad, Gujarat', q:'Sanand GIDC, Ahmedabad, Gujarat', img:'warehouse', t:'Food-grade phosphates and speciality salts, FSSAI licensed.', tags:['Food grade','Phosphates','Salts']}
 ];
-const REGIONS = [
-  ['Middle East',['UAE','Saudi Arabia','Oman','Qatar','Kuwait','Bahrain']],
-  ['Africa',['Kenya','Tanzania','Egypt','Nigeria','South Africa']],
-  ['Asia-Pacific',['Bangladesh','Sri Lanka','Nepal','Vietnam','Indonesia','Malaysia','Australia']],
-  ['Europe & CIS',['Germany','Netherlands','Russia','Turkey']]
-];
-const JOBS = [
-  {t:'Production Chemist — Chlorination', loc:'Dahej', type:'Full-time', exp:'4–7 years', q:'B.Sc / M.Sc Chemistry or B.E. Chemical', shift:'Rotational', r:['Run chlorination reactors to SOP and batch targets','Maintain batch records and shift handovers','Drive safety and yield improvements with the plant head']},
-  {t:'Plant Supervisor', loc:'Vadodara', type:'Full-time', exp:'3–5 years', q:'Diploma / B.E. Chemical', shift:'Day / Night', r:['Supervise operators and contract labour on shift','Ensure EHS compliance and housekeeping','Coordinate with QC on in-process testing']},
-  {t:'QC Analyst', loc:'Sanand', type:'Full-time', exp:'1–3 years', q:'M.Sc Chemistry', shift:'General', r:['Test raw material, in-process and finished goods','Operate titration, UV-Vis and AAS instruments','Prepare COAs and maintain retained-sample library']},
-  {t:'Sales Executive — Domestic', loc:'Ahmedabad / Field', type:'Full-time', exp:'2–5 years', q:'B.Sc Chemistry + MBA preferred', shift:'General', r:['Develop new accounts in water, textile and food sectors','Manage dealer relationships in assigned territory','Achieve monthly volume and collection targets']}
-];
-const PERKS = [['graduation-cap','Learn on the job','Structured training with senior chemists and sponsored certifications.'],['shield-check','Safety first','ISO 45001 sites, PPE for everyone, zero-harm culture.'],['heart-handshake','Family benefits','Group health insurance, PF, gratuity and festival bonuses.'],['trending-up','Grow with us','Most of our plant heads started as shift chemists.']];
-const DEPTS = [['shopping-cart','Domestic sales','sales@vireon.example','+91 00000 00001'],['globe','Exports','exports@vireon.example','+91 00000 00002'],['package','Purchase','purchase@vireon.example','+91 00000 00003'],['briefcase','Careers','careers@vireon.example','+91 00000 00004']];
-const FAQ = [
-  ['What is your minimum order quantity?','Typically one pallet (1 MT) for powders and 1,000 L for liquids. Smaller trial quantities are available for new customers.'],
-  ['Do you supply samples?','Yes — up to 500 g / 500 ml free of charge for qualified industrial buyers, dispatched with a COA and SDS.'],
-  ['Which documents come with each shipment?','Certificate of analysis, safety data sheet, invoice and packing list. Export consignments add certificate of origin and DG declaration where applicable.'],
-  ['What are your payment terms?','Advance or LC for new customers; credit terms are available after the first three orders.']
-];
-const STEPS = [['package-search','Raw-material gate','Every incoming lot is sampled, tested and quarantined until approved.'],['flask-conical','In-process control','Critical parameters checked at each stage — pH, temperature, assay.'],['microscope','Finished-goods test','Full specification test against the customer\'s grade.'],['file-check','COA & release','QA signs the certificate of analysis before dispatch.'],['history','Traceability','Retained samples and batch records kept for three years.']];
-const PACKS = [['package','25 / 50 kg','HDPE / PP woven bags with liner'],['container','1 MT','Jumbo FIBC bags'],['cylinder','250 kg','HDPE drums for liquids'],['box','1,250 kg','IBC totes, UN approved']];
+const REGIONS = [];
+const JOBS = [];
+const PERKS = [];
+const DEPTS = [];
+const FAQ = [];
+const STEPS = [];
+const PACKS = [];
 
 /* =====================================================================
    2. UI COMPONENTS (reusable render functions)
@@ -1534,7 +1348,6 @@ function renderStatic() {
   $('#footMark').innerHTML = [...'Vireon'].map((c,i) => `<span style="transition-delay:${i*40}ms">${c}</span>`).join('');
   $$('[data-form-host]').forEach(h => h.innerHTML = UI.enquiryForm(h.dataset.formHost));
   $('#fInd').innerHTML = '<option value="">All industries</option>' + IND.map(d => `<option value="${d.k}">${d.n}</option>`).join('');
-  renderKit();
   setMap($('#unitMap'), UNITS[0].q);
 }
 function setMap(iframe, q) { if (iframe) iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=13&output=embed`; }
@@ -1708,7 +1521,7 @@ function setupMotion(pg) {
     });
   }, pg);
   mm = gsap.matchMedia();
-  if (pg.dataset.page === 'home') mm.add('(min-width: 901px)', () => {
+  if (pg.dataset.page === 'home' && document.getElementById('hs')) mm.add('(min-width: 901px)', () => {
     const sec = $('#hs'), track = $('#hsTrack'), cards = $$('.icard', track);
     const dist = () => track.scrollWidth - innerWidth;
     gsap.to(track, { x: () => -dist(), ease:'none', scrollTrigger:{ trigger:sec, pin:true, scrub:true, start:'top top', end:() => '+=' + dist(), invalidateOnRefresh:true,
@@ -1755,7 +1568,7 @@ function render(r) {
   $$('.page').forEach(p => p.classList.toggle('active', p.dataset.page === r.page));
   const navKey = r.page === 'product' ? 'products' : r.page;
   $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === navKey));
-  document.title = r.page === 'home' ? 'Vireon Chemicals — Industrial & Speciality Chemicals Manufacturer' : nameOf(r) + ' — Vireon Chemicals';
+  document.title = (r.page === 'home' ? 'Website Design Preview' : nameOf(r) + ' · Locked') + ' — Vireon';
   current = keyOf(r);
   const pg = $('.page.active');
   hydrateImages(pg); icons();
